@@ -1,0 +1,88 @@
+// Aquí está TODO el contenido del portfolio. Edita este archivo y la web se actualiza sola.
+// Lo que dejes vacío ("" o []) simplemente no se muestra.
+
+export const perfil = {
+  nombre: "Marina",
+  titular: "Soporte y administración de Jira y Confluence",
+  resumen:
+    "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps, juego con electrónica y dibujo.",
+  ubicacion: "Ciudad Real, España",
+  // Contacto: rellena los que quieras enseñar.
+  email: "",
+  github: "https://github.com/mlagunav22",
+  linkedin: "",
+};
+
+export const sobreMi = [
+  "Trabajo en soporte de Jira y Confluence para proyectos de clientes de gran tamaño: resuelvo incidencias, ajusto flujos y permisos, y ayudo a los equipos a sacarle partido a las herramientas.",
+  "Últimamente estoy validando scripts de ScriptRunner tras la actualización a Jira 11 y trabajando en integraciones entre Jira y GitLab. Me gusta entender cómo funciona algo por dentro antes de tocarlo.",
+  "En mi tiempo libre programo proyectos propios, aprendo Arduino y publico mis dibujos.",
+];
+
+export const experiencia = [
+  {
+    puesto: "Soporte de Jira y Confluence",
+    lugar: "Indra · proyectos de cliente",
+    detalle:
+      "Asignada a proyectos de distintos sectores: retail, automoción, medios e instituciones europeas. Incidencias, configuración, migraciones y validación de scripts.",
+  },
+];
+
+export const certificaciones = [
+  { nombre: "Atlassian ACP-120", tipo: "Examen" },
+  { nombre: "Atlassian ACP-620", tipo: "Examen" },
+  { nombre: "Teamwork Foundations", tipo: "Acreditación de partner" },
+  { nombre: "Service Management", tipo: "Acreditación de partner" },
+  { nombre: "Cloud Migration", tipo: "Acreditación de partner" },
+];
+
+export const habilidades = [
+  { grupo: "Atlassian", cosas: ["Jira", "Confluence", "ScriptRunner", "Jira Service Management", "Migración a Cloud"] },
+  { grupo: "Desarrollo", cosas: ["JavaScript", "Kotlin", "Python", "Git y GitHub"] },
+  { grupo: "Aprendiendo", cosas: ["Arduino", "ESP32"] },
+];
+
+// estado: "En desarrollo" | "En marcha" | "Aprendiendo" … lo que quieras.
+// enlace: pon la URL cuando el proyecto sea público (si no, déjalo vacío).
+export const proyectos = [
+  {
+    titulo: "Bitácora",
+    estado: "En desarrollo",
+    descripcion:
+      "App de notas en local, mezcla de Obsidian y Notion: Markdown con enlaces [[así]], propiedades, tablas y tableros, grafo 3D, lienzo, calendario y tareas con fecha. Las notas son archivos .md normales.",
+    etiquetas: ["Python", "JavaScript", "Markdown"],
+    enlace: "",
+  },
+  {
+    titulo: "LimpiaSwipe",
+    estado: "En desarrollo",
+    descripcion:
+      "App móvil para limpiar la galería deslizando, estilo Tinder: conserva o descarta fotos con un gesto. Para Android e iOS.",
+    etiquetas: ["Móvil", "Android", "iOS"],
+    enlace: "",
+  },
+  {
+    titulo: "Publicador de dibujos",
+    estado: "En desarrollo",
+    descripcion:
+      "Automatiza la publicación de mis dibujos en Instagram y Threads desde el ordenador, con los hashtags generados automáticamente.",
+    etiquetas: ["Automatización", "Windows"],
+    enlace: "",
+  },
+  {
+    titulo: "Integración Jira y GitLab",
+    estado: "En marcha",
+    descripcion:
+      "Un README en GitLab con una tabla de PBIs que se mantiene a partir de Jira, para ver el estado del trabajo sin salir del repositorio.",
+    etiquetas: ["Jira", "GitLab"],
+    enlace: "",
+  },
+  {
+    titulo: "Mascota virtual",
+    estado: "Aprendiendo",
+    descripcion:
+      "Una mascota virtual con ESP32 y pantalla OLED, hecha con un kit de electrónica. Mi puerta de entrada al hardware.",
+    etiquetas: ["Arduino", "ESP32"],
+    enlace: "",
+  },
+];
