@@ -26,7 +26,7 @@ export default function Inicio() {
         <a className="marca" href="#inicio">{perfil.nombre}</a>
         <nav aria-label="Secciones">
           {mostrar(proyectos) && <a href="#proyectos">Proyectos</a>}
-          {mostrar(experiencia) && <a href="#experiencia">Experiencia</a>}
+          {mostrar(experiencia.tareas) && <a href="#experiencia">Experiencia</a>}
           {mostrar(enlaces) && <a href="#contacto">Contacto</a>}
         </nav>
       </header>
@@ -80,16 +80,14 @@ export default function Inicio() {
           </Seccion>
         )}
 
-        {mostrar(experiencia) && (
+        {mostrar(experiencia.tareas) && (
           <Seccion id="experiencia" titulo="Experiencia">
-            <ul className="lista">
-              {experiencia.map((e) => (
-                <li key={e.puesto + e.lugar}>
-                  <h3>{e.puesto}</h3>
-                  <p className="suave">{e.lugar}</p>
-                  {e.detalle && <p>{e.detalle}</p>}
-                </li>
-              ))}
+            <div className="empleo">
+              <h3>{experiencia.puesto}</h3>
+              <p className="suave">{experiencia.empresa}</p>
+            </div>
+            <ul className="tareas-puesto">
+              {experiencia.tareas.map((t) => <li key={t}>{t}</li>)}
             </ul>
           </Seccion>
         )}

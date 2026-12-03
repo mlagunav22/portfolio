@@ -19,14 +19,18 @@ export const sobreMi = [
   "En mi tiempo libre programo proyectos propios, aprendo Arduino y publico mis dibujos.",
 ];
 
-export const experiencia = [
-  {
-    puesto: "Soporte de Jira y Confluence",
-    lugar: "Indra · proyectos de cliente",
-    detalle:
-      "Asignada a proyectos de distintos sectores: retail, automoción, medios e instituciones europeas. Incidencias, configuración, migraciones y validación de scripts.",
-  },
-];
+// Experiencia: puesto y empresa arriba, y debajo lo que haces (una frase por línea).
+export const experiencia = {
+  puesto: "Administradora de Jira y Confluence",
+  empresa: "Indra",
+  tareas: [
+    "Atención de incidencias y peticiones de usuarios sobre Jira y Confluence.",
+    "Configuración de proyectos, flujos de trabajo, campos, pantallas y permisos.",
+    "Validación y mantenimiento de scripts de ScriptRunner tras actualizaciones, como el paso a Jira 11.",
+    "Migraciones y actualizaciones de las herramientas, con revisión de lo que deja de funcionar.",
+    "Integraciones de Jira con otras herramientas, como GitLab.",
+  ],
+};
 
 export const certificaciones = [
   { nombre: "Atlassian ACP-120", tipo: "Examen" },
