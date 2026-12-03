@@ -5,7 +5,7 @@ export const perfil = {
   nombre: "Marina",
   titular: "Soporte y administración de Jira y Confluence",
   resumen:
-    "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps, juego con electrónica y dibujo.",
+    "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps y juego con electrónica.",
   ubicacion: "Ciudad Real, España",
   // Contacto: rellena los que quieras enseñar.
   email: "",
