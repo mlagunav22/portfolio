@@ -17,7 +17,7 @@ export const perfil = {
 
 export const sobreMi = [
   "Trabajo en soporte de Jira y Confluence para proyectos de clientes de gran tamaño: resuelvo incidencias, ajusto flujos y permisos, y ayudo a los equipos a sacarle partido a las herramientas.",
-  "Últimamente estoy validando scripts de ScriptRunner tras la actualización a Jira 11 y trabajando en integraciones entre Jira y GitLab. Me gusta entender cómo funciona algo por dentro antes de tocarlo.",
+  "Me gusta entender cómo funciona algo por dentro antes de tocarlo.",
   "En mi tiempo libre programo proyectos propios y aprendo Arduino.",
 ];
 
