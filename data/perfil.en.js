@@ -26,6 +26,8 @@ export const textos = {
   filtrarPor: "Filter projects by tag",
   resultado: "{n} project(s) tagged {e}",
   arriba: "Back to top",
+  actualizado: "Updated {fecha}",
+  codigo: "View code",
   correo: "Email",
   tecnologias: "Technologies",
   carrusel: { region: "Projects carousel", anterior: "Previous project", siguiente: "Next project", ir: "Go to project {i} of {n}" },
@@ -73,45 +75,6 @@ export const habilidades = [
   { grupo: "Learning", cosas: ["Arduino", "ESP32"] },
 ];
 
-export const proyectos = [
-  {
-    titulo: "Bitácora",
-    estado: "In development",
-    descripcion:
-      "Local notes app, a mix of Obsidian and Notion: Markdown with [[links]], properties, tables and boards, 3D graph, canvas, calendar and tasks with dates. Notes are plain .md files.",
-    etiquetas: ["Python", "JavaScript", "Markdown"],
-    enlace: "",
-  },
-  {
-    titulo: "LimpiaSwipe",
-    estado: "In development",
-    descripcion:
-      "Mobile app to clean up your gallery by swiping, Tinder-style: keep or discard photos with one gesture. For Android and iOS.",
-    etiquetas: ["Mobile", "Android", "iOS"],
-    enlace: "",
-  },
-  {
-    titulo: "Drawing publisher",
-    estado: "In development",
-    descripcion:
-      "Automates publishing my drawings to Instagram and Threads from my computer, with automatically generated hashtags.",
-    etiquetas: ["Automation", "Windows"],
-    enlace: "",
-  },
-  {
-    titulo: "Jira and GitLab integration",
-    estado: "Up and running",
-    descripcion:
-      "A README in GitLab with a table of PBIs kept up to date from Jira, so you can see the work status without leaving the repository.",
-    etiquetas: ["Jira", "GitLab"],
-    enlace: "",
-  },
-  {
-    titulo: "Virtual pet",
-    estado: "Learning",
-    descripcion:
-      "A virtual pet built with an ESP32 and an OLED screen, using an electronics kit. My way into hardware.",
-    etiquetas: ["Arduino", "ESP32"],
-    enlace: "",
-  },
-];
+// Projects come from GitHub (see `github` in data/perfil.js). Extra projects that are not on GitHub go here (optional).
+export { github } from "./perfil";
+export const proyectos = [];

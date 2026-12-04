@@ -214,3 +214,9 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 /* Contraste del botón principal en oscuro (el acento es claro, el texto debe ser oscuro) */
 :root[data-tema="oscuro"] .boton.primario { color: #141416; }
 @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .boton.primario { color: #141416; } }
+
+/* Tarjeta de proyecto: enlace al código */
+.proyecto p.codigo { margin: 0 0 12px; font-size: 14px; }
+.proyecto p.codigo a { color: var(--acento); text-decoration: none; }
+.proyecto p.codigo a:hover { text-decoration: underline; }
+.proyecto h3 { overflow-wrap: anywhere; }
