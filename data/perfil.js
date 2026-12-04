@@ -1,6 +1,34 @@
 // Aquí está TODO el contenido del portfolio. Edita este archivo y la web se actualiza sola.
 // Lo que dejes vacío ("" o []) simplemente no se muestra.
 
+// Textos de la interfaz (botones, títulos de sección…). Los de la versión en inglés están en data/perfil.en.js.
+export const textos = {
+  idioma: "es",
+  saltar: "Saltar al contenido",
+  secciones: "Secciones",
+  saludo: "Hola, soy",
+  fotoDe: "Foto de",
+  escribeme: "Escríbeme",
+  verProyectos: "Ver proyectos",
+  navProyectos: "Proyectos",
+  navExperiencia: "Experiencia",
+  navContacto: "Contacto",
+  sobreMi: "Sobre mí",
+  proyectos: "Proyectos",
+  experiencia: "Experiencia",
+  saber: "Lo que sé",
+  certificaciones: "Certificaciones y acreditaciones",
+  contacto: "Contacto",
+  hablamos: "¿Hablamos? Aquí me encuentras:",
+  correo: "Correo",
+  tecnologias: "Tecnologías",
+  carrusel: { region: "Proyectos", anterior: "Proyecto anterior", siguiente: "Proyecto siguiente", ir: "Ir al proyecto {i} de {n}" },
+  tema: { claro: "Cambiar a modo claro", oscuro: "Cambiar a modo oscuro" },
+  // Botón para cambiar de idioma: texto corto, a dónde lleva y su descripción.
+  otroIdioma: { texto: "EN", href: "/en", lang: "en", etiqueta: "Read this page in English" },
+};
+
+// nombre, foto y contacto son comunes a los dos idiomas; titular, resumen y ubicación cambian en data/perfil.en.js.
 export const perfil = {
   nombre: "Marina",
   // Foto de perfil: aquí usa la de tu GitHub. Para usar una propia, ponla en la carpeta public/ y escribe "/foto.jpg". Vacío = sin foto.

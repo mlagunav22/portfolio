@@ -152,3 +152,34 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
   .cabecera { gap: 12px; }
   .cabecera nav { gap: 9px; font-size: 13px; }
 }
+
+/* Botón de idioma */
+.idioma { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+.idioma:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+@media (max-width: 520px) { .idioma { min-width: 34px; height: 34px; padding: 0 6px; } }
+@media (max-width: 420px) { .cabecera .acciones { gap: 7px; } .cabecera nav { gap: 8px; font-size: 12.5px; } }
+
+/* Animaciones (solo si el sistema no pide reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada de la portada al cargar */
+  @keyframes entrada { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .portada .etiqueta, .portada .presentacion, .portada .titular, .portada .resumen, .portada .botones { animation: entrada .7s cubic-bezier(.2,.7,.2,1) both; }
+  .portada .presentacion { animation-delay: .08s; }
+  .portada .titular { animation-delay: .16s; }
+  .portada .resumen { animation-delay: .24s; }
+  .portada .botones { animation-delay: .32s; }
+  .foto { animation: aparece-foto .8s cubic-bezier(.2,.7,.2,1) .05s both; }
+  @keyframes aparece-foto { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+  /* Aparición al hacer scroll: la clase "anim" la pone Animar.js, así que sin JavaScript todo se ve normal */
+  .anim [data-aparece] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .anim [data-aparece].visto { opacity: 1; transform: none; }
+
+  /* Pequeños detalles al pasar el ratón y al cambiar de tema */
+  .boton, .tema, .idioma, .flecha, .contacto a.icono { transition: transform .15s ease, border-color .15s ease, color .15s ease, background-color .15s ease; }
+  .boton:hover, .contacto a.icono:hover { transform: translateY(-2px); }
+  .proyecto { transition: border-color .2s ease, transform .2s ease; }
+  .pista .proyecto:hover { transform: translateY(-3px); }
+  body, .cabecera, .proyecto, .tema, .idioma, .flecha, .boton { transition-property: background-color, color, border-color, transform; }
+}
+@media print { [data-aparece] { opacity: 1 !important; transform: none !important; } }

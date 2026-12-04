@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Botón claro/oscuro. Sin elección guardada se sigue al sistema; al pulsar, se guarda en este navegador.
-export default function Tema() {
+export default function Tema({ textos }) {
   const [oscuro, setOscuro] = useState(null);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function Tema() {
   };
 
   // Hasta saber el tema (primer render) el botón existe pero sin icono, para evitar parpadeos.
-  const etiqueta = oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  const etiqueta = oscuro ? textos.claro : textos.oscuro;
   return (
     <button type="button" className="tema" onClick={alternar} aria-label={etiqueta} title={etiqueta}>
       {oscuro === null ? null : oscuro ? (
