@@ -21,9 +21,15 @@ export const viewport = {
   ],
 };
 
+// Aplica el tema guardado antes de pintar, para que no haya parpadeo.
+const aplicarTema = `try{var t=localStorage.getItem("tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: aplicarTema }} />
+      </head>
       <body>{children}</body>
     </html>
   );

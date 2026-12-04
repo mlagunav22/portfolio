@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --fondo: #fbfbf9;
   --texto: #1d1d21;
   --suave: #6b6b75;
@@ -9,8 +9,20 @@
   --acento-fondo: #6a4be014;
   --ancho: 720px;
 }
+/* Oscuro: si lo eliges con el botón (data-tema="oscuro"), o si tu sistema es oscuro y no has elegido claro. */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #141416;
+  --texto: #ececf0;
+  --suave: #9a9aa5;
+  --linea: #2b2b31;
+  --tarjeta: #1a1a1d;
+  --acento: #a99aff;
+  --acento-fondo: #a99aff1f;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
     --fondo: #141416;
     --texto: #ececf0;
     --suave: #9a9aa5;
@@ -125,3 +137,18 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .flecha:hover:not(:disabled) { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
 .flecha:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: no-preference) { .pista { scroll-behavior: smooth; } }
+
+/* Botón de tema */
+.cabecera .acciones { display: flex; align-items: center; gap: 18px; }
+.tema { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; padding: 0; }
+.tema:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.tema svg { width: 18px; height: 18px; }
+@media (max-width: 520px) {
+  .cabecera .acciones { gap: 10px; }
+  .cabecera nav { gap: 11px; font-size: 13.5px; }
+  .tema { width: 34px; height: 34px; }
+}
+@media (max-width: 420px) {
+  .cabecera { gap: 12px; }
+  .cabecera nav { gap: 9px; font-size: 13px; }
+}

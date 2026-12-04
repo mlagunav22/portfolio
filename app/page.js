@@ -1,4 +1,5 @@
 import Carrusel from "./Carrusel";
+import Tema from "./Tema";
 import { perfil, sobreMi, experiencia, certificaciones, habilidades, proyectos } from "../data/perfil";
 
 const mostrar = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
@@ -52,11 +53,14 @@ export default function Inicio() {
       <a className="salto" href="#contenido">Saltar al contenido</a>
       <header className="cabecera">
         <a className="marca" href="#inicio">{perfil.nombre}</a>
-        <nav aria-label="Secciones">
+        <div className="acciones">
+          <nav aria-label="Secciones">
           {mostrar(proyectos) && <a href="#proyectos">Proyectos</a>}
           {mostrar(experiencia.tareas) && <a href="#experiencia">Experiencia</a>}
           {mostrar(enlaces) && <a href="#contacto">Contacto</a>}
         </nav>
+          <Tema />
+        </div>
       </header>
 
       <main id="contenido">
