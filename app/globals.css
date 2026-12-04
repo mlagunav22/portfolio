@@ -94,4 +94,6 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .tareas-puesto li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
 
 /* Foto de perfil */
-.foto { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 22px; border: 2px solid var(--linea); background: var(--tarjeta); }
+.presentacion { display: flex; align-items: center; gap: clamp(16px, 4vw, 28px); }
+.foto { flex: none; display: block; width: clamp(88px, 22vw, 144px); height: clamp(88px, 22vw, 144px); border-radius: 50%; object-fit: cover; border: 2px solid var(--linea); background: var(--tarjeta); }
+.titular { font-size: clamp(34px, 6.4vw, 52px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; margin: 14px 0 0; }

@@ -33,15 +33,15 @@ export default function Inicio() {
 
       <main id="contenido">
         <section id="inicio" className="portada">
-          {perfil.foto && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="foto" src={perfil.foto} alt={`Foto de ${perfil.nombre}`} width="96" height="96" />
-          )}
           <p className="etiqueta">{perfil.ubicacion}</p>
-          <h1>
-            Hola, soy {perfil.nombre}.<br />
-            <span className="suave">{perfil.titular}.</span>
-          </h1>
+          <div className="presentacion">
+            {perfil.foto && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="foto" src={perfil.foto} alt={`Foto de ${perfil.nombre}`} width="144" height="144" />
+            )}
+            <h1>Hola, soy {perfil.nombre}.</h1>
+          </div>
+          <p className="titular suave">{perfil.titular}.</p>
           <p className="resumen">{perfil.resumen}</p>
           {mostrar(enlaces) && (
             <p className="botones">
