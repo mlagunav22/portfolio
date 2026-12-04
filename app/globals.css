@@ -103,3 +103,25 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .contacto a.icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); text-decoration: none; }
 .contacto a.icono:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
 .contacto .recorte { fill: var(--tarjeta); }
+
+/* Carrusel de proyectos */
+.carrusel { position: relative; }
+.pista {
+  list-style: none; margin: 0; padding: 4px 0 6px; display: flex; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.pista::-webkit-scrollbar { display: none; }
+.pista > li { flex: 0 0 min(340px, 84%); scroll-snap-align: start; display: flex; flex-direction: column; }
+.pista .proyecto { height: auto; }
+.pista .proyecto .etiquetas { margin-top: auto; }
+.pista .proyecto p { flex: 0 1 auto; }
+.controles { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.puntos { display: flex; gap: 4px; }
+.punto-c { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.punto-c::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--linea); transition: width .2s, background .2s; }
+.punto-c.activo::after { width: 22px; background: var(--acento); }
+.flechas { display: flex; gap: 8px; }
+.flecha { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); font-size: 18px; cursor: pointer; }
+.flecha:hover:not(:disabled) { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.flecha:disabled { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .pista { scroll-behavior: smooth; } }

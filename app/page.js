@@ -1,3 +1,4 @@
+import Carrusel from "./Carrusel";
 import { perfil, sobreMi, experiencia, certificaciones, habilidades, proyectos } from "../data/perfil";
 
 const mostrar = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
@@ -90,7 +91,7 @@ export default function Inicio() {
 
         {mostrar(proyectos) && (
           <Seccion id="proyectos" titulo="Proyectos">
-            <ul className="lista">
+            <Carrusel etiqueta="Proyectos">
               {proyectos.map((p) => (
                 <li key={p.titulo} className="proyecto">
                   <div className="cab">
@@ -107,7 +108,7 @@ export default function Inicio() {
                   )}
                 </li>
               ))}
-            </ul>
+            </Carrusel>
           </Seccion>
         )}
 
