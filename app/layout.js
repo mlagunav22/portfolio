@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./globals.css";
 import { perfil } from "../data/perfil";
 
@@ -27,10 +28,10 @@ const aplicarTema = `try{var t=localStorage.getItem("tema");if(t==="claro"||t===
 export default function RootLayout({ children }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: aplicarTema }} />
-      </head>
-      <body>{children}</body>
+      <body>
+        <Script id="tema-inicial" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: aplicarTema }} />
+        {children}
+      </body>
     </html>
   );
 }
