@@ -3,19 +3,21 @@
 
 export const perfil = {
   nombre: "Marina",
+  // Foto de perfil: aquí usa la de tu GitHub. Para usar una propia, ponla en la carpeta public/ y escribe "/foto.jpg". Vacío = sin foto.
+  foto: "https://github.com/mlagunav22.png?size=320",
   titular: "Soporte y administración de Jira y Confluence",
   resumen:
     "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps y juego con electrónica.",
   ubicacion: "Ciudad Real, España",
   // Contacto: rellena los que quieras enseñar.
-  email: "",
+  email: "marinalaguna2004@gmail.com",
   github: "https://github.com/mlagunav22",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/marina-laguna-887498278/",
 };
 
 export const sobreMi = [
   "Trabajo en soporte de Jira y Confluence para proyectos de clientes de gran tamaño: resuelvo incidencias, ajusto flujos y permisos, y ayudo a los equipos a sacarle partido a las herramientas.",
-  "Últimamente estoy validando scripts de ScriptRunner tras la actualización a Jira 11 y trabajando en integraciones entre Jira y GitLab. Me gusta entender cómo funciona algo por dentro antes de tocarlo.",
+  "Me gusta entender cómo funciona algo por dentro antes de tocarlo.",
   "En mi tiempo libre programo proyectos propios y aprendo Arduino.",
 ];
 
