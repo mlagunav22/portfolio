@@ -26,6 +26,8 @@ export const textos = {
   filtrarPor: "Filtrar proyectos por etiqueta",
   resultado: "{n} proyecto(s) con la etiqueta {e}",
   arriba: "Volver arriba",
+  actualizado: "Actualizado {fecha}",
+  codigo: "Ver código",
   correo: "Correo",
   tecnologias: "Tecnologías",
   carrusel: { region: "Carrusel de proyectos", anterior: "Proyecto anterior", siguiente: "Proyecto siguiente", ir: "Ir al proyecto {i} de {n}" },
@@ -82,47 +84,14 @@ export const habilidades = [
   { grupo: "Aprendiendo", cosas: ["Arduino", "ESP32"] },
 ];
 
-// estado: "En desarrollo" | "En marcha" | "Aprendiendo" … lo que quieras.
-// enlace: pon la URL cuando el proyecto sea público (si no, déjalo vacío).
-export const proyectos = [
-  {
-    titulo: "Bitácora",
-    estado: "En desarrollo",
-    descripcion:
-      "App de notas en local, mezcla de Obsidian y Notion: Markdown con enlaces [[así]], propiedades, tablas y tableros, grafo 3D, lienzo, calendario y tareas con fecha. Las notas son archivos .md normales.",
-    etiquetas: ["Python", "JavaScript", "Markdown"],
-    enlace: "",
-  },
-  {
-    titulo: "LimpiaSwipe",
-    estado: "En desarrollo",
-    descripcion:
-      "App móvil para limpiar la galería deslizando, estilo Tinder: conserva o descarta fotos con un gesto. Para Android e iOS.",
-    etiquetas: ["Móvil", "Android", "iOS"],
-    enlace: "",
-  },
-  {
-    titulo: "Publicador de dibujos",
-    estado: "En desarrollo",
-    descripcion:
-      "Automatiza la publicación de mis dibujos en Instagram y Threads desde el ordenador, con los hashtags generados automáticamente.",
-    etiquetas: ["Automatización", "Windows"],
-    enlace: "",
-  },
-  {
-    titulo: "Integración Jira y GitLab",
-    estado: "En marcha",
-    descripcion:
-      "Un README en GitLab con una tabla de PBIs que se mantiene a partir de Jira, para ver el estado del trabajo sin salir del repositorio.",
-    etiquetas: ["Jira", "GitLab"],
-    enlace: "",
-  },
-  {
-    titulo: "Mascota virtual",
-    estado: "Aprendiendo",
-    descripcion:
-      "Una mascota virtual con ESP32 y pantalla OLED, hecha con un kit de electrónica. Mi puerta de entrada al hardware.",
-    etiquetas: ["Arduino", "ESP32"],
-    enlace: "",
-  },
-];
+// PROYECTOS: salen solos de tus repositorios públicos de GitHub (no hay que escribirlos aquí).
+// Para que una tarjeta quede bien, rellena en GitHub la descripción del repositorio («About») y sus temas (topics).
+export const github = {
+  usuario: "mlagunav22",
+  max: 6, // cuántos mostrar, de más a menos reciente
+  ocultar: ["portfolio"], // nombres de repositorios que NO quieres enseñar (el de tu perfil, mlagunav22, y los forks ya se saltan solos)
+  fijar: [], // nombres que quieres que salgan primero, en este orden, p. ej. ["bitacora_python"]
+};
+
+// Proyectos extra que no estén en GitHub (opcional). Cada uno: { titulo, estado, descripcion, etiquetas: [], enlace }.
+export const proyectos = [];

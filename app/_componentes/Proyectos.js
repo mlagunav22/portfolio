@@ -32,7 +32,10 @@ export default function Proyectos({ proyectos, textos }) {
               </h3>
               {p.estado && <span className="estado">{p.estado}</span>}
             </div>
-            <p>{p.descripcion}</p>
+            {p.descripcion && <p>{p.descripcion}</p>}
+            {p.repo && p.repo !== p.enlace && (
+              <p className="codigo"><a href={p.repo} rel="noopener noreferrer">{textos.codigo} <span aria-hidden="true">↗</span></a></p>
+            )}
             {p.etiquetas?.length > 0 && (
               <ul className="etiquetas" aria-label={textos.tecnologias}>
                 {p.etiquetas.map((e) => <li key={e}>{e}</li>)}

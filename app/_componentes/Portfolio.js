@@ -4,6 +4,7 @@ import Icono from "./Iconos";
 import Proyectos from "./Proyectos";
 import SeccionActiva from "./SeccionActiva";
 import VolverArriba from "./VolverArriba";
+import { proyectosDeGithub } from "./github";
 import { urlBase } from "./sitio";
 import Tema from "./Tema";
 
@@ -21,8 +22,9 @@ function Seccion({ id, titulo, children }) {
   );
 }
 
-export default function Portfolio({ datos }) {
-  const { perfil, textos: t, sobreMi, experiencia, certificaciones, habilidades, proyectos } = datos;
+export default async function Portfolio({ datos }) {
+  const { perfil, textos: t, sobreMi, experiencia, certificaciones, habilidades, github } = datos;
+  const proyectos = [...(await proyectosDeGithub(github, { idioma: t.idioma, actualizado: t.actualizado })), ...datos.proyectos];
 
   // Datos estructurados (schema.org) para que los buscadores sepan quién es la persona de la página.
   const personaJsonLd = JSON.stringify({

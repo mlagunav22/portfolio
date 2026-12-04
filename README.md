@@ -6,6 +6,7 @@ Portfolio personal hecho con [Next.js](https://nextjs.org). Una sola página, si
 
 Todo el texto está en **`data/perfil.js`** (español): nombre, resumen, sobre mí, proyectos, experiencia, certificaciones y contacto.
 La versión en inglés (`/en`) está en **`data/perfil.en.js`**; el nombre, la foto y el contacto se comparten, así que solo se cambian en `perfil.js`.
+Los **proyectos** no se escriben a mano: salen solos de tus repositorios públicos de GitHub (se actualizan cada hora). Para que una tarjeta quede bien, rellena en GitHub la descripción y los temas del repositorio. Lo que se muestra se ajusta en `github` (`max`, `ocultar`, `fijar`) dentro de `data/perfil.js`; los repositorios privados, los forks y los archivados no salen.
 Lo que dejes vacío no se muestra (por ejemplo, si no pones `email`, no sale el botón «Escríbeme»).
 
 Para enlazar un proyecto, pon su URL en `enlace` (solo cuando sea público).
