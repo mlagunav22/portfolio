@@ -33,6 +33,10 @@ export default function Inicio() {
 
       <main id="contenido">
         <section id="inicio" className="portada">
+          {perfil.foto && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="foto" src={perfil.foto} alt={`Foto de ${perfil.nombre}`} width="96" height="96" />
+          )}
           <p className="etiqueta">{perfil.ubicacion}</p>
           <h1>
             Hola, soy {perfil.nombre}.<br />

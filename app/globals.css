@@ -92,3 +92,6 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .tareas-puesto { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 38em; }
 .tareas-puesto li { position: relative; padding-left: 20px; }
 .tareas-puesto li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
+
+/* Foto de perfil */
+.foto { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 22px; border: 2px solid var(--linea); background: var(--tarjeta); }

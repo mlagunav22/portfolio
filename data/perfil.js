@@ -3,6 +3,8 @@
 
 export const perfil = {
   nombre: "Marina",
+  // Foto de perfil: aquí usa la de tu GitHub. Para usar una propia, ponla en la carpeta public/ y escribe "/foto.jpg". Vacío = sin foto.
+  foto: "https://github.com/mlagunav22.png?size=320",
   titular: "Soporte y administración de Jira y Confluence",
   resumen:
     "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps y juego con electrónica.",
