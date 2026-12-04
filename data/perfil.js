@@ -28,10 +28,10 @@ export const textos = {
   arriba: "Volver arriba",
   correo: "Correo",
   tecnologias: "Tecnologías",
-  carrusel: { region: "Proyectos", anterior: "Proyecto anterior", siguiente: "Proyecto siguiente", ir: "Ir al proyecto {i} de {n}" },
+  carrusel: { region: "Carrusel de proyectos", anterior: "Proyecto anterior", siguiente: "Proyecto siguiente", ir: "Ir al proyecto {i} de {n}" },
   tema: { claro: "Cambiar a modo claro", oscuro: "Cambiar a modo oscuro" },
   // Botón para cambiar de idioma: texto corto, a dónde lleva y su descripción.
-  otroIdioma: { texto: "EN", href: "/en", lang: "en", etiqueta: "Read this page in English" },
+  otroIdioma: { texto: "EN", href: "/en", lang: "en", etiqueta: "EN · Read this page in English" },
 };
 
 // nombre, foto y contacto son comunes a los dos idiomas; titular, resumen y ubicación cambian en data/perfil.en.js.

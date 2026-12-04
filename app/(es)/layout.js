@@ -1,16 +1,13 @@
 import "../globals.css";
 import Raiz from "../_componentes/Raiz";
+import { urlBase } from "../_componentes/sitio";
 import { perfil } from "../../data/perfil";
-
-const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 const titulo = `${perfil.nombre} · ${perfil.titular}`;
 const descripcion = `${perfil.titular}. ${perfil.resumen}`;
 
 export const metadata = {
-  metadataBase: new URL(base),
+  metadataBase: new URL(urlBase),
   title: titulo,
   description: descripcion,
   alternates: { canonical: "/", languages: { es: "/", en: "/en" } },

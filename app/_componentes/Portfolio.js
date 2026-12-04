@@ -4,6 +4,7 @@ import Icono from "./Iconos";
 import Proyectos from "./Proyectos";
 import SeccionActiva from "./SeccionActiva";
 import VolverArriba from "./VolverArriba";
+import { urlBase } from "./sitio";
 import Tema from "./Tema";
 
 const mostrar = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
@@ -22,6 +23,21 @@ function Seccion({ id, titulo, children }) {
 
 export default function Portfolio({ datos }) {
   const { perfil, textos: t, sobreMi, experiencia, certificaciones, habilidades, proyectos } = datos;
+
+  // Datos estructurados (schema.org) para que los buscadores sepan quién es la persona de la página.
+  const personaJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: perfil.nombre,
+    jobTitle: experiencia.puesto || perfil.titular,
+    description: perfil.resumen,
+    url: t.idioma === "en" ? `${urlBase}/en` : `${urlBase}/`,
+    inLanguage: t.idioma,
+    ...(perfil.foto ? { image: perfil.foto } : {}),
+    ...(experiencia.empresa ? { worksFor: { "@type": "Organization", name: experiencia.empresa } } : {}),
+    sameAs: [perfil.github, perfil.linkedin].filter(Boolean),
+    knowsAbout: habilidades.flatMap((g) => g.cosas),
+  }).replace(/</g, "\\u003c");
   const enlaces = [
     perfil.email && { icono: "email", texto: t.correo, href: `mailto:${perfil.email}` },
     perfil.github && { icono: "github", texto: "GitHub", href: perfil.github },
@@ -30,6 +46,7 @@ export default function Portfolio({ datos }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personaJsonLd }} />
       <a className="salto" href="#contenido">{t.saltar}</a>
       <header className="cabecera">
         <a className="marca" href="#inicio">{perfil.nombre}</a>

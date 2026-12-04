@@ -210,3 +210,7 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .arriba { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; box-shadow: 0 6px 20px #00000018; padding: 0; }
 .arriba:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
 @media (prefers-reduced-motion: no-preference) { .arriba { animation: entrada .3s ease both; } }
+
+/* Contraste del botón principal en oscuro (el acento es claro, el texto debe ser oscuro) */
+:root[data-tema="oscuro"] .boton.primario { color: #141416; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .boton.primario { color: #141416; } }

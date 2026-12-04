@@ -28,9 +28,9 @@ export const textos = {
   arriba: "Back to top",
   correo: "Email",
   tecnologias: "Technologies",
-  carrusel: { region: "Projects", anterior: "Previous project", siguiente: "Next project", ir: "Go to project {i} of {n}" },
+  carrusel: { region: "Projects carousel", anterior: "Previous project", siguiente: "Next project", ir: "Go to project {i} of {n}" },
   tema: { claro: "Switch to light mode", oscuro: "Switch to dark mode" },
-  otroIdioma: { texto: "ES", href: "/", lang: "es", etiqueta: "Leer esta página en español" },
+  otroIdioma: { texto: "ES", href: "/", lang: "es", etiqueta: "ES · Leer esta página en español" },
 };
 
 export const perfil = {
