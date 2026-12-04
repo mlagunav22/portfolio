@@ -10,9 +10,9 @@ export const perfil = {
     "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps y juego con electrónica.",
   ubicacion: "Ciudad Real, España",
   // Contacto: rellena los que quieras enseñar.
-  email: "",
+  email: "marinalaguna2004@gmail.com",
   github: "https://github.com/mlagunav22",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/marina-laguna-887498278/",
 };
 
 export const sobreMi = [
