@@ -1,10 +1,11 @@
 # Portfolio
 
-Portfolio personal hecho con [Next.js](https://nextjs.org). Una sola página, sin dependencias extra, con tema claro/oscuro automático.
+Portfolio personal hecho con [Next.js](https://nextjs.org). Una sola página, sin dependencias extra, con tema claro/oscuro (automático o con botón), versión en español e inglés y animaciones suaves que respetan «reducir movimiento».
 
 ## Cambiar el contenido
 
-Todo el texto está en **`data/perfil.js`**: nombre, resumen, sobre mí, proyectos, experiencia, certificaciones y contacto.
+Todo el texto está en **`data/perfil.js`** (español): nombre, resumen, sobre mí, proyectos, experiencia, certificaciones y contacto.
+La versión en inglés (`/en`) está en **`data/perfil.en.js`**; el nombre, la foto y el contacto se comparten, así que solo se cambian en `perfil.js`.
 Lo que dejes vacío no se muestra (por ejemplo, si no pones `email`, no sale el botón «Escríbeme»).
 
 Para enlazar un proyecto, pon su URL en `enlace` (solo cuando sea público).

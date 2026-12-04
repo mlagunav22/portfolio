@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --fondo: #fbfbf9;
   --texto: #1d1d21;
   --suave: #6b6b75;
@@ -9,8 +9,20 @@
   --acento-fondo: #6a4be014;
   --ancho: 720px;
 }
+/* Oscuro: si lo eliges con el botón (data-tema="oscuro"), o si tu sistema es oscuro y no has elegido claro. */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #141416;
+  --texto: #ececf0;
+  --suave: #9a9aa5;
+  --linea: #2b2b31;
+  --tarjeta: #1a1a1d;
+  --acento: #a99aff;
+  --acento-fondo: #a99aff1f;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
     --fondo: #141416;
     --texto: #ececf0;
     --suave: #9a9aa5;
@@ -125,3 +137,80 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
 .flecha:hover:not(:disabled) { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
 .flecha:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: no-preference) { .pista { scroll-behavior: smooth; } }
+
+/* Botón de tema */
+.cabecera .acciones { display: flex; align-items: center; gap: 18px; }
+.tema { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; padding: 0; }
+.tema:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.tema svg { width: 18px; height: 18px; }
+@media (max-width: 520px) {
+  .cabecera .acciones { gap: 10px; }
+  .cabecera nav { gap: 11px; font-size: 13.5px; }
+  .tema { width: 34px; height: 34px; }
+}
+@media (max-width: 420px) {
+  .cabecera { gap: 12px; }
+  .cabecera nav { gap: 9px; font-size: 13px; }
+}
+
+/* Botón de idioma */
+.idioma { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+.idioma:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+@media (max-width: 520px) { .idioma { min-width: 34px; height: 34px; padding: 0 6px; } }
+@media (max-width: 420px) { .cabecera .acciones { gap: 7px; } .cabecera nav { gap: 8px; font-size: 12.5px; } }
+
+/* Animaciones (solo si el sistema no pide reducir el movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada de la portada al cargar */
+  @keyframes entrada { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .portada .etiqueta, .portada .presentacion, .portada .titular, .portada .resumen, .portada .botones { animation: entrada .7s cubic-bezier(.2,.7,.2,1) both; }
+  .portada .presentacion { animation-delay: .08s; }
+  .portada .titular { animation-delay: .16s; }
+  .portada .resumen { animation-delay: .24s; }
+  .portada .botones { animation-delay: .32s; }
+  .foto { animation: aparece-foto .8s cubic-bezier(.2,.7,.2,1) .05s both; }
+  @keyframes aparece-foto { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+  /* Aparición al hacer scroll: la clase "anim" la pone Animar.js, así que sin JavaScript todo se ve normal */
+  .anim [data-aparece] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .anim [data-aparece].visto { opacity: 1; transform: none; }
+
+  /* Pequeños detalles al pasar el ratón y al cambiar de tema */
+  .boton, .tema, .idioma, .flecha, .contacto a.icono { transition: transform .15s ease, border-color .15s ease, color .15s ease, background-color .15s ease; }
+  .boton:hover, .contacto a.icono:hover { transform: translateY(-2px); }
+  .proyecto { transition: border-color .2s ease, transform .2s ease; }
+  .pista .proyecto:hover { transform: translateY(-3px); }
+  body, .cabecera, .proyecto, .tema, .idioma, .flecha, .boton { transition-property: background-color, color, border-color, transform; }
+}
+@media print { [data-aparece] { opacity: 1 !important; transform: none !important; } }
+
+/* Menú: sección activa */
+.cabecera nav a.activo { color: var(--texto); font-weight: 600; text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Texto solo para lectores de pantalla */
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Filtro de proyectos */
+.filtros { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin: 0 -2px; scrollbar-width: none; }
+.filtros::-webkit-scrollbar { display: none; }
+.filtro { flex: none; font: inherit; font-size: 13.5px; padding: 5px 13px; border-radius: 99px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--suave); cursor: pointer; }
+.filtro:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.filtro[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+:root[data-tema="oscuro"] .filtro[aria-pressed="true"] { color: #141416; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .filtro[aria-pressed="true"] { color: #141416; } }
+
+/* Copiar correo */
+.contacto li { position: relative; }
+.contacto button.icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; padding: 0; }
+.contacto button.icono:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.copiado { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(4px); background: var(--texto); color: var(--fondo); font-size: 13px; padding: 4px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.copiado.visible { opacity: 1; transform: translateX(-50%); }
+
+/* Volver arriba */
+.arriba { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; box-shadow: 0 6px 20px #00000018; padding: 0; }
+.arriba:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+@media (prefers-reduced-motion: no-preference) { .arriba { animation: entrada .3s ease both; } }
+
+/* Contraste del botón principal en oscuro (el acento es claro, el texto debe ser oscuro) */
+:root[data-tema="oscuro"] .boton.primario { color: #141416; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .boton.primario { color: #141416; } }

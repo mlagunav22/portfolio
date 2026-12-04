@@ -3,7 +3,7 @@
 import { Children, useCallback, useEffect, useRef, useState } from "react";
 
 // Carrusel horizontal con scroll-snap: se puede arrastrar/deslizar, usar las flechas o los puntos.
-export default function Carrusel({ children, etiqueta }) {
+export default function Carrusel({ children, textos }) {
   const pista = useRef(null);
   const [activo, setActivo] = useState(0);
   const [limites, setLimites] = useState({ inicio: true, fin: false });
@@ -51,7 +51,7 @@ export default function Carrusel({ children, etiqueta }) {
   };
 
   return (
-    <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label={etiqueta}>
+    <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label={textos.region}>
       <ul
         className="pista"
         ref={pista}
@@ -71,15 +71,15 @@ export default function Carrusel({ children, etiqueta }) {
               key={i}
               type="button"
               className={i === activo ? "punto-c activo" : "punto-c"}
-              aria-label={`Ir al proyecto ${i + 1} de ${items.length}`}
+              aria-label={textos.ir.replace("{i}", i + 1).replace("{n}", items.length)}
               aria-current={i === activo ? "true" : undefined}
               onClick={() => ir(i)}
             />
           ))}
         </div>
         <div className="flechas">
-          <button type="button" className="flecha" aria-label="Proyecto anterior" disabled={limites.inicio} onClick={() => paso(-1)}>←</button>
-          <button type="button" className="flecha" aria-label="Proyecto siguiente" disabled={limites.fin} onClick={() => paso(1)}>→</button>
+          <button type="button" className="flecha" aria-label={textos.anterior} disabled={limites.inicio} onClick={() => paso(-1)}>←</button>
+          <button type="button" className="flecha" aria-label={textos.siguiente} disabled={limites.fin} onClick={() => paso(1)}>→</button>
         </div>
       </div>
     </div>
