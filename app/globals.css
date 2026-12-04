@@ -183,3 +183,30 @@ section { padding: 44px 0; border-top: 1px solid var(--linea); }
   body, .cabecera, .proyecto, .tema, .idioma, .flecha, .boton { transition-property: background-color, color, border-color, transform; }
 }
 @media print { [data-aparece] { opacity: 1 !important; transform: none !important; } }
+
+/* Menú: sección activa */
+.cabecera nav a.activo { color: var(--texto); font-weight: 600; text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Texto solo para lectores de pantalla */
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Filtro de proyectos */
+.filtros { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin: 0 -2px; scrollbar-width: none; }
+.filtros::-webkit-scrollbar { display: none; }
+.filtro { flex: none; font: inherit; font-size: 13.5px; padding: 5px 13px; border-radius: 99px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--suave); cursor: pointer; }
+.filtro:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.filtro[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+:root[data-tema="oscuro"] .filtro[aria-pressed="true"] { color: #141416; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .filtro[aria-pressed="true"] { color: #141416; } }
+
+/* Copiar correo */
+.contacto li { position: relative; }
+.contacto button.icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; padding: 0; }
+.contacto button.icono:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+.copiado { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(4px); background: var(--texto); color: var(--fondo); font-size: 13px; padding: 4px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.copiado.visible { opacity: 1; transform: translateX(-50%); }
+
+/* Volver arriba */
+.arriba { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: var(--tarjeta); color: var(--texto); cursor: pointer; box-shadow: 0 6px 20px #00000018; padding: 0; }
+.arriba:hover { color: var(--acento); border-color: color-mix(in srgb, var(--acento) 45%, var(--linea)); }
+@media (prefers-reduced-motion: no-preference) { .arriba { animation: entrada .3s ease both; } }

@@ -51,7 +51,7 @@ export default function Carrusel({ children, textos }) {
   };
 
   return (
-    <div className="carrusel" data-aparece role="region" aria-roledescription="carrusel" aria-label={textos.region}>
+    <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label={textos.region}>
       <ul
         className="pista"
         ref={pista}
