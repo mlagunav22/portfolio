@@ -9,6 +9,7 @@ export const textos = {
   saludo: "Hi, I'm",
   fotoDe: "Photo of",
   escribeme: "Email me",
+  escribemeGithub: "Message me on GitHub",
   verProyectos: "See projects",
   navProyectos: "Projects",
   navExperiencia: "Experience",
@@ -27,11 +28,11 @@ export const textos = {
   resultado: "{n} project(s) tagged {e}",
   arriba: "Back to top",
   actualizado: "Updated {fecha}",
-  codigo: "View code",
+  web: "Visit site",
   correo: "Email",
   tecnologias: "Technologies",
   carrusel: { region: "Projects carousel", anterior: "Previous project", siguiente: "Next project", ir: "Go to project {i} of {n}" },
-  tema: { claro: "Switch to light mode", oscuro: "Switch to dark mode" },
+  lamina: "Interactive holographic foil sheet: grab and pull it, or drag outside it to turn the view.",
   otroIdioma: { texto: "ES", href: "/", lang: "es", etiqueta: "ES · Leer esta página en español" },
 };
 
@@ -70,8 +71,17 @@ export const certificaciones = [
 ];
 
 export const habilidades = [
-  { grupo: "Atlassian", cosas: ["Jira", "Confluence", "ScriptRunner", "Jira Service Management", "Cloud migration"] },
-  { grupo: "Development", cosas: ["JavaScript", "Kotlin", "Python", "Git and GitHub"] },
+  {
+    grupo: "Atlassian and tools",
+    cosas: ["Jira", "Confluence", "Jira Service Management", "ScriptRunner / Groovy", "Jira automation", "eazyBI", "Tempo", "Jira Plans", "Cloud migration"],
+  },
+  {
+    grupo: "Development",
+    cosas: [
+      "JavaScript", "TypeScript", "Angular", "Astro", "Laravel", "Node.js", "Java", "PHP", "Kotlin", "Python", "Docker", "Git and GitHub",
+      "MariaDB", "MySQL", "Oracle", "MongoDB",
+    ],
+  },
   { grupo: "Learning", cosas: ["Arduino", "ESP32"] },
 ];
 

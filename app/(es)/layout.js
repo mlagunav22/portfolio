@@ -15,10 +15,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#141416" },
-  ],
+  themeColor: "#050508",
+  colorScheme: "dark",
 };
 
 export default function Layout({ children }) {

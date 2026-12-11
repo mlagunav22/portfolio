@@ -1,12 +1,12 @@
 import Animar from "./Animar";
 import CorreoCopiable from "./CorreoCopiable";
+import Escenario from "./Escenario";
 import Icono from "./Iconos";
 import Proyectos from "./Proyectos";
 import SeccionActiva from "./SeccionActiva";
 import VolverArriba from "./VolverArriba";
 import { proyectosDeGithub } from "./github";
 import { urlBase } from "./sitio";
-import Tema from "./Tema";
 
 const mostrar = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v));
 
@@ -25,6 +25,7 @@ function Seccion({ id, titulo, children }) {
 export default async function Portfolio({ datos }) {
   const { perfil, textos: t, sobreMi, experiencia, certificaciones, habilidades, github } = datos;
   const proyectos = [...(await proyectosDeGithub(github, { idioma: t.idioma, actualizado: t.actualizado })), ...datos.proyectos];
+  const usuarioGithub = perfil.github ? perfil.github.replace(/\/+$/, "").split("/").pop() : "";
 
   // Datos estructurados (schema.org) para que los buscadores sepan quién es la persona de la página.
   const personaJsonLd = JSON.stringify({
@@ -54,41 +55,38 @@ export default async function Portfolio({ datos }) {
         <a className="marca" href="#inicio">{perfil.nombre}</a>
         <div className="acciones">
           <nav aria-label={t.secciones}>
-          {mostrar(proyectos) && <a href="#proyectos">{t.navProyectos}</a>}
-          {mostrar(experiencia.tareas) && <a href="#experiencia">{t.navExperiencia}</a>}
-          {mostrar(enlaces) && <a href="#contacto">{t.navContacto}</a>}
-        </nav>
+            {mostrar(proyectos) && <a href="#proyectos">{t.navProyectos}</a>}
+            {mostrar(experiencia.tareas) && <a href="#experiencia">{t.navExperiencia}</a>}
+            {mostrar(enlaces) && <a href="#contacto">{t.navContacto}</a>}
+          </nav>
           <a className="idioma" href={t.otroIdioma.href} hrefLang={t.otroIdioma.lang} lang={t.otroIdioma.lang} aria-label={t.otroIdioma.etiqueta} title={t.otroIdioma.etiqueta}>
             {t.otroIdioma.texto}
           </a>
-          <Tema textos={t.tema} />
         </div>
       </header>
 
       <main id="contenido">
-        <section id="inicio" className="portada">
-          <p className="etiqueta">{perfil.ubicacion}</p>
-          <div className="presentacion">
+        <Escenario textos={t}>
+          <div className="fila-ubicacion">
             {perfil.foto && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="foto" src={perfil.foto} alt={`${t.fotoDe} ${perfil.nombre}`} width="144" height="144" />
+              <img className="foto" src={perfil.foto} alt={`${t.fotoDe} ${perfil.nombre}`} width="64" height="64" decoding="async" />
             )}
-            <h1>{t.saludo} {perfil.nombre}.</h1>
+            <p className="etiqueta">{perfil.ubicacion}</p>
           </div>
+          <h1>{t.saludo} {perfil.nombre}.</h1>
           <p className="titular suave">{perfil.titular}.</p>
           <p className="resumen">{perfil.resumen}</p>
-          {mostrar(enlaces) && (
-            <p className="botones">
-              {perfil.email ? (
-                <a className="boton primario" href={`mailto:${perfil.email}`}>{t.escribeme}</a>
-              ) : (
-                <a className="boton primario" href="#proyectos">{t.verProyectos}</a>
-              )}
-              {perfil.github && <a className="boton" href={perfil.github} rel="noopener noreferrer">GitHub</a>}
-            </p>
-          )}
-        </section>
+          <p className="botones">
+            {mostrar(proyectos) && <a className="boton primario" href="#proyectos">{t.verProyectos}</a>}
+            {perfil.email && <a className="boton" href={`mailto:${perfil.email}`}>{t.escribeme}</a>}
+            {perfil.github && (
+              <a className="boton" href={perfil.github} rel="noopener noreferrer">{perfil.email ? "GitHub" : t.escribemeGithub}</a>
+            )}
+          </p>
+        </Escenario>
 
+        <div className="columna">
         {mostrar(sobreMi) && (
           <Seccion id="sobre-mi" titulo={t.sobreMi}>
             {sobreMi.map((p, i) => <p key={p} data-aparece style={orden(i)}>{p}</p>)}
@@ -143,8 +141,9 @@ export default async function Portfolio({ datos }) {
                   {e.icono === "email" ? (
                     <CorreoCopiable email={perfil.email} textos={t} />
                   ) : (
-                  <a className="icono" href={e.href} rel="noopener noreferrer" aria-label={e.texto} title={e.texto}>
+                  <a className={e.icono === "github" && usuarioGithub ? "icono con-texto" : "icono"} href={e.href} rel="noopener noreferrer" aria-label={e.texto} title={e.texto}>
                     <Icono nombre={e.icono} />
+                    {e.icono === "github" && usuarioGithub && <span>GitHub {usuarioGithub}</span>}
                   </a>
                   )}
                 </li>
@@ -152,6 +151,7 @@ export default async function Portfolio({ datos }) {
             </ul>
           </Seccion>
         )}
+        </div>
       </main>
 
       <Animar />

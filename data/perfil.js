@@ -9,6 +9,7 @@ export const textos = {
   saludo: "Hola, soy",
   fotoDe: "Foto de",
   escribeme: "Escríbeme",
+  escribemeGithub: "Escríbeme en GitHub",
   verProyectos: "Ver proyectos",
   navProyectos: "Proyectos",
   navExperiencia: "Experiencia",
@@ -27,11 +28,11 @@ export const textos = {
   resultado: "{n} proyecto(s) con la etiqueta {e}",
   arriba: "Volver arriba",
   actualizado: "Actualizado {fecha}",
-  codigo: "Ver código",
+  web: "Ver web",
   correo: "Correo",
   tecnologias: "Tecnologías",
   carrusel: { region: "Carrusel de proyectos", anterior: "Proyecto anterior", siguiente: "Proyecto siguiente", ir: "Ir al proyecto {i} de {n}" },
-  tema: { claro: "Cambiar a modo claro", oscuro: "Cambiar a modo oscuro" },
+  lamina: "Lámina holográfica interactiva: agárrala y tira de ella, o arrastra fuera de ella para girar la vista.",
   // Botón para cambiar de idioma: texto corto, a dónde lleva y su descripción.
   otroIdioma: { texto: "EN", href: "/en", lang: "en", etiqueta: "EN · Read this page in English" },
 };
@@ -45,10 +46,10 @@ export const perfil = {
   resumen:
     "Hago que las herramientas de trabajo funcionen bien y que nadie tenga que pelearse con ellas. Fuera del trabajo construyo apps y juego con electrónica.",
   ubicacion: "Ciudad Real, España",
-  // Contacto: rellena los que quieras enseñar.
-  email: "marinalaguna2004@gmail.com",
+  // Contacto: rellena los que quieras enseñar (lo que dejes vacío no se muestra).
+  email: "",
   github: "https://github.com/mlagunav22",
-  linkedin: "https://www.linkedin.com/in/marina-laguna-887498278/",
+  linkedin: "",
 };
 
 export const sobreMi = [
@@ -79,8 +80,17 @@ export const certificaciones = [
 ];
 
 export const habilidades = [
-  { grupo: "Atlassian", cosas: ["Jira", "Confluence", "ScriptRunner", "Jira Service Management", "Migración a Cloud"] },
-  { grupo: "Desarrollo", cosas: ["JavaScript", "Kotlin", "Python", "Git y GitHub"] },
+  {
+    grupo: "Atlassian y herramientas",
+    cosas: ["Jira", "Confluence", "Jira Service Management", "ScriptRunner / Groovy", "Automatización de Jira", "eazyBI", "Tempo", "Jira Plans", "Migración a Cloud"],
+  },
+  {
+    grupo: "Desarrollo",
+    cosas: [
+      "JavaScript", "TypeScript", "Angular", "Astro", "Laravel", "Node.js", "Java", "PHP", "Kotlin", "Python", "Docker", "Git y GitHub",
+      "MariaDB", "MySQL", "Oracle", "MongoDB",
+    ],
+  },
   { grupo: "Aprendiendo", cosas: ["Arduino", "ESP32"] },
 ];
 
@@ -91,6 +101,15 @@ export const github = {
   max: 6, // cuántos mostrar, de más a menos reciente
   ocultar: ["portfolio"], // nombres de repositorios que NO quieres enseñar (el de tu perfil, mlagunav22, y los forks ya se saltan solos)
   fijar: [], // nombres que quieres que salgan primero, en este orden, p. ej. ["bitacora_python"]
+  // Respaldo: si GitHub falla, tarda o no devuelve nada, se enseñan estos seis (solo nombre y enlace a su repositorio).
+  respaldo: [
+    { titulo: "hojea", repo: "https://github.com/mlagunav22/hojea" },
+    { titulo: "OnyxTunes", repo: "https://github.com/mlagunav22/OnyxTunes" },
+    { titulo: "Sonix", repo: "https://github.com/mlagunav22/Sonix" },
+    { titulo: "Piedra Papel Tijera", repo: "https://github.com/mlagunav22/Piedra_Papel_Tijera" },
+    { titulo: "heartConnect", repo: "https://github.com/mlagunav22/heartConnect" },
+    { titulo: "Dioses", repo: "https://github.com/mlagunav22/Dioses" },
+  ],
 };
 
 // Proyectos extra que no estén en GitHub (opcional). Cada uno: { titulo, estado, descripcion, etiquetas: [], enlace }.

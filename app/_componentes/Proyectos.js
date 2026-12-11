@@ -28,13 +28,14 @@ export default function Proyectos({ proyectos, textos }) {
           <li key={p.titulo} className="proyecto">
             <div className="cab">
               <h3>
-                {p.enlace ? <a href={p.enlace} rel="noopener noreferrer">{p.titulo} <span aria-hidden="true">↗</span></a> : p.titulo}
+                {/* Toda la tarjeta es clicable: este enlace se estira sobre ella (ver .proyecto h3 a::after) */}
+                <a href={p.enlace} rel="noopener noreferrer">{p.titulo} <span aria-hidden="true">↗</span></a>
               </h3>
               {p.estado && <span className="estado">{p.estado}</span>}
             </div>
             {p.descripcion && <p>{p.descripcion}</p>}
-            {p.repo && p.repo !== p.enlace && (
-              <p className="codigo"><a href={p.repo} rel="noopener noreferrer">{textos.codigo} <span aria-hidden="true">↗</span></a></p>
+            {p.web && (
+              <p className="codigo"><a href={p.web} rel="noopener noreferrer">{textos.web} <span aria-hidden="true">↗</span></a></p>
             )}
             {p.etiquetas?.length > 0 && (
               <ul className="etiquetas" aria-label={textos.tecnologias}>
